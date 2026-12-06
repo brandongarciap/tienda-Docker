@@ -49,9 +49,10 @@ ENDPOINT: localhost:3001/api/productos
 GET localhost:3001/api/productos
 ```
 ```json
-GET por ID: localhost:3000/api/productos/<"id">
+GET por ID: localhost:3001/api/productos/<"id">
 ```
 ```json
+/api/productos/
 POST: {
         nombre:"";
         categoria"":
@@ -77,6 +78,8 @@ DELETE /api/productos<"id">
 **API GRAPHQL**
 
 ENDPOINT: localhost:3002/graphql
+
+### Todos las operaciones del CRUD con método POST:
 
 ```graphql
 Consultar:
