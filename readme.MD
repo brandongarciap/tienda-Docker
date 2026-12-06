@@ -9,8 +9,9 @@ Levantar contenedores y construir imagenes
 Detener contenedores
 **docker compose down**
 
-## Estructura de Proyecto
+## Estructura de Proyecto 
 
+```text
 tienda-docker/
 ├── tienda-web_API_REST/      # API REST
 │   ├── config/db.js          # Conexión a MongoDB
@@ -38,7 +39,7 @@ tienda-docker/
 │
 ├── docker-compose.yml        # Orquestación de los 3 contenedores, red y volumen
 └── README.md                 # Documentación del proyecto
-
+```text
 
 
 ### Pruebas de Postman:
