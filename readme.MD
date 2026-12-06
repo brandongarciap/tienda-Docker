@@ -71,8 +71,9 @@ PUT /api/productos/<"id">
         stock:
         marca:""
       }
-
-
+```
+```json
+Eliminar:
 DELETE /api/productos<"id">
 ```
 **API GRAPHQL**
