@@ -45,9 +45,12 @@ tienda-docker/
 ### Pruebas de Postman:
 **API REST**
 ENDPOINT: localhost:3001/api/productos
-
+```json
 GET localhost:3001/api/productos
+```
+```json
 GET por ID: localhost:3000/api/productos/<"id">
+```
 ```json
 POST: {
         nombre:"";
