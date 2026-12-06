@@ -39,7 +39,7 @@ tienda-docker/
 │
 ├── docker-compose.yml        # Orquestación de los 3 contenedores, red y volumen
 └── README.md                 # Documentación del proyecto
-```text
+```
 
 
 ### Pruebas de Postman:
@@ -48,6 +48,7 @@ ENDPOINT: localhost:3001/api/productos
 
 GET localhost:3001/api/productos
 GET por ID: localhost:3000/api/productos/<"id">
+```json
 POST: {
         nombre:"";
         categoria"":
@@ -55,7 +56,10 @@ POST: {
         stock:
         marca:""
       }
+```
 PUT /api/productos/<"id">
+```json
+
     {
         nombre:"";
         categoria"":
@@ -63,13 +67,15 @@ PUT /api/productos/<"id">
         stock:
         marca:""
       }
-DELETE /api/productos<"id">
 
+
+DELETE /api/productos<"id">
+```
 **API GRAPHQL**
 
 ENDPOINT: localhost:3002/graphql
 
-
+```graphql
 Consultar:
 query {
   productos {
@@ -124,6 +130,7 @@ mutation {
     }
   }
 }
+Eliminar un producto:
 mutation {
   eliminarProducto(id: "id") {
     mensaje
@@ -132,5 +139,7 @@ mutation {
       nombre
     }
   }
-}
+}```
+
+
 
