@@ -1,0 +1,46 @@
+services:
+  mongodb:
+    build: ./mongo-seed
+    image: tienda-mongodb:1.0
+    container_name: tienda-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - tienda-net
+
+  api-rest:
+    build: ./tienda_web_API_REST
+    image: tienda-crud-rest:1.0
+    container_name: tienda-crud-rest
+    ports:
+      - "3001:3000"
+    environment:
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongodb:27017/tienda_web
+    depends_on:
+      - mongodb
+    networks:
+      - tienda-net
+
+  api-graphql:
+    build: ./tienda_web_graphql
+    image: tienda-crud-graphql:1.0
+    container_name: tienda-crud-graphql
+    ports:
+      - "3002:3000"
+    environment:
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongodb:27017/tienda_web
+    depends_on:
+      - mongodb
+    networks:
+      - tienda-net
+
+networks:
+  tienda-net:
+    driver: bridge
+
+volumes:
+  mongo_data:
