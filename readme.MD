@@ -51,9 +51,10 @@ GET localhost:3001/api/productos
 ```json
 GET por ID: localhost:3001/api/productos/<"id">
 ```
+POST:
 ```json
 /api/productos/
-POST: {
+         {
         nombre:"";
         categoria"":
         precio:
@@ -72,8 +73,8 @@ PUT /api/productos/<"id">
         marca:""
       }
 ```
-```json
 Eliminar:
+```json
 DELETE /api/productos<"id">
 ```
 **API GRAPHQL**
