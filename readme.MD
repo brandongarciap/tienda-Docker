@@ -9,8 +9,9 @@ Levantar contenedores y construir imagenes
 Detener contenedores
 **docker compose down**
 
-## Estructura de Proyecto
+## Estructura de Proyecto 
 
+```text
 tienda-docker/
 ├── tienda-web_API_REST/      # API REST
 │   ├── config/db.js          # Conexión a MongoDB
@@ -39,23 +40,32 @@ tienda-docker/
 ├── docker-compose.yml        # Orquestación de los 3 contenedores, red y volumen
 ├── k8s-deployment.yaml       # Manifiesto de Pods y Services para Kubernetes
 └── README.md                 # Documentación del proyecto
-
+```
 
 
 ### Pruebas de Postman:
 **API REST**
 ENDPOINT: localhost:3001/api/productos
-
+```json
 GET localhost:3001/api/productos
-GET por ID: localhost:3000/api/productos/<"id">
-POST: {
+```
+```json
+GET por ID: localhost:3001/api/productos/<"id">
+```
+POST:
+```json
+/api/productos/
+         {
         nombre:"";
         categoria"":
         precio:
         stock:
         marca:""
       }
+```
 PUT /api/productos/<"id">
+```json
+
     {
         nombre:"";
         categoria"":
@@ -63,13 +73,18 @@ PUT /api/productos/<"id">
         stock:
         marca:""
       }
+```
+Eliminar:
+```json
 DELETE /api/productos<"id">
-
+```
 **API GRAPHQL**
 
 ENDPOINT: localhost:3002/graphql
 
+### Todos las operaciones del CRUD con método POST:
 
+```graphql
 Consultar:
 query {
   productos {
@@ -124,6 +139,7 @@ mutation {
     }
   }
 }
+Eliminar un producto:
 mutation {
   eliminarProducto(id: "id") {
     mensaje
@@ -132,7 +148,9 @@ mutation {
       nombre
     }
   }
-}
+}```
+
+
 
 ## Despliegue y Pruebas en Kubernetes (Parte 2)
 
