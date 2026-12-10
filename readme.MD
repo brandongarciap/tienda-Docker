@@ -37,6 +37,7 @@ tienda-docker/
 │   └── Dockerfile            # Imagen de MongoDB 
 │
 ├── docker-compose.yml        # Orquestación de los 3 contenedores, red y volumen
+├── k8s-deployment.yaml       # Manifiesto de Pods y Services para Kubernetes
 └── README.md                 # Documentación del proyecto
 
 
@@ -132,4 +133,43 @@ mutation {
     }
   }
 }
+
+## Despliegue y Pruebas en Kubernetes (Parte 2)
+
+### Prerrequisitos
+1. Abrir Docker Desktop -> Settings -> Kubernetes -> Enable Kubernetes -> Apply & Restart.
+2. Asegurarse de tener las imágenes locales construidas (`tienda-mongodb:1.0`, `tienda-crud-rest:1.0`, `tienda-crud-graphql:1.0`). 
+
+3. Seleccionar el contexto local de Docker Desktop:
+   ```bash
+   kubectl config use-context docker-desktop
+   ```
+
+### Instrucciones de Despliegue
+1. Ejecutar el archivo  de Kubernetes para levantar los Pods y Services:
+   ```bash
+   kubectl apply -f k8s-deployment.yaml
+   ```
+2. Verificar que los 3 Pods estén corriendo :
+   ```bash
+   kubectl get pods
+   kubectl get services
+   ```
+
+### Pruebas en Postman
+Al exponer las APIs mediante servicios `NodePort`, solo cambia el puerto de tus peticiones de la Parte 1 (`3001` y `3002`) por los puertos asignados en Kubernetes (`30001` y `30002`):
+
+**API REST:** `http://localhost:30001` (usando tus mismas rutas del CRUD de `tienda_web`).
+**API GraphQL:** `http://localhost:30002/graphql` (peticiones `POST` con `Body -> GraphQL`).
+
+
+### Eliminar despliegue (Opcional)
+```bash
+kubectl delete -f k8s-deployment.yaml
+```
+
+## Conclusiones del Equipo
+
+**Comparativa entre REST y GraphQL:** Implementar el mismo CRUD para `tienda_web` bajo ambas arquitecturas mostró claramente diferencias. REST facilita operaciones  usando rutas y métodos HTTP bien definidos (`GET`, `POST`, `PUT`, `DELETE`), mientras que GraphQL usa las consultas y mutaciones en un solo endpoint, permitiendo solicitar únicamente los campos necesarios y evitando el exceso o falta de datos (*over-fetching* / *under-fetching*).
+**Orquestación con Docker Compose vs. Kubernetes:** Mientras que Docker Compose agiliza el levantamiento local de servicios mediante una red puente (`tienda-net`), Kubernetes ofrece una arquitectura orientada a producción mediante `Deployments` y `Services`.
 
